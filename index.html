@@ -491,21 +491,21 @@ function canvasToPDFBlob(canvas){
 
 function exportPDF(idx){
   var d=resolveFormData(idx);
-  setStatus('A4 PDF তৈরি হচ্ছে...', 0);
+  setStatus('A4 PDF loding', 0);
   renderFormToA4Canvas(d).then(canvasToPDFBlob).then(function(blob){
     var url=URL.createObjectURL(blob);
     var a=document.createElement('a');
     a.href=url; a.download=getCleanFilename(d);
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    setStatus('A4 PDF ডাউনলোড হয়েছে', 2500);
-  }).catch(function(err){ setStatus('',0); alert('PDF সমস্যা: '+err.message); });
+    setStatus('A4 PDF download, 2500);
+  }).catch(function(err){ setStatus('',0); alert('PDF : '+err.message); });
 }
 function exportSavedPDF(idx){ exportPDF(idx); }
 
 function shareAsPDF(idx){
   var d=resolveFormData(idx);
-  setStatus('শেয়ার করার জন্য A4 PDF তৈরি হচ্ছে...', 0);
+  setStatus('A4 PDF shear 0);
   renderFormToA4Canvas(d).then(canvasToPDFBlob).then(function(blob){
     var fname=getCleanFilename(d);
     var file=new File([blob], fname, {type:'application/pdf'});
@@ -518,9 +518,9 @@ function shareAsPDF(idx){
       a.href=url; a.download=fname;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-      alert('এই ব্রাউজারে ডাইরেক্ট ফাইল শেয়ার বন্ধ আছে, তাই A4 PDF ডাউনলোড করা হয়েছে।');
+      alert('A4 PD download');
     }
-  }).catch(function(err){ setStatus('',0); alert('PDF শেয়ার সমস্যা: '+err.message); });
+  }).catch(function(err){ setStatus('',0); alert('PDF: '+err.message); });
 }
 function shareSavedPDF(idx){ shareAsPDF(idx); }
 
